@@ -1,0 +1,133 @@
+/* Reflective Card — React Bits (c) 2026 David Haz, MIT + Commons Clause — assets/LICENSE_ReflectiveCard.md */
+.reflective-card {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--rc-width);
+  height: var(--rc-height);
+  max-width: 100%;
+  perspective: 900px;
+  color: var(--rc-ink);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reflective-card__body {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--rc-radius);
+  background: var(--rc-base);
+  box-shadow: var(--rc-shadow);
+  transform: translate3d(0, var(--rc-lift, 0px), 0) rotateX(var(--rc-rotate-x, 0deg)) rotateY(var(--rc-rotate-y, 0deg));
+  opacity: var(--rc-presence, 1);
+  isolation: isolate;
+  will-change: transform;
+}
+
+.reflective-card__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reflective-card__content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: var(--rc-pad);
+}
+.reflective-card__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--rc-rim),
+    inset 0 1px 0 var(--rc-rim-highlight);
+  pointer-events: none;
+}
+
+.reflective-card__media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== جوال المحادثة في الهيرو = Reflective Card (تجربة 2026-12-02) ===== */
+/* المقاس: 340×640 على الكمبيوتر، ويصغر بالتناسب على الجوال. وحدات cqw = نسبة من عرض البطاقة */
+.rc-stage{position:relative;display:flex;justify-content:center;padding:8px 0 4px}
+.rc-stage::before{ /* توهج وردي خفيف ورا الجوال على الخلفية البيضا */
+  content:"";position:absolute;inset:8% 14%;z-index:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(236,72,153,.22),rgba(168,85,247,.12) 55%,transparent);
+  filter:blur(28px);pointer-events:none
+}
+.rc-phone{
+  /* ثيم dark من المكوّن الأصلي */
+  --rc-base:#111014; /* أغمق من الأصل #1d1c22 — يبان قبل ما يرسم WebGL أو بدونه */
+  --rc-shadow:0 30px 60px -24px rgba(30,27,75,.65),0 10px 24px -12px rgba(0,0,0,.5);
+  --rc-ink:#f4f4f5;--rc-muted:rgba(244,244,245,.6);
+  --rc-rim:rgba(255,255,255,.08);--rc-rim-highlight:rgba(255,255,255,.14);
+  --rc-width:min(340px,86vw);
+  --rc-height:calc(var(--rc-width) * 640 / 340);
+  --rc-radius:36px;
+  --rc-pad:min(18px,5.3cqw);
+  --sanad-glow:#F472B6;
+  z-index:1;container-type:inline-size;font-family:"Cairo","Inter",sans-serif;
+}
+.rc-phone .reflective-card__content{padding:var(--rc-pad);gap:0}
+/* الجزيرة السودا أعلى الجوال */
+.rc-island{align-self:center;width:30%;height:min(24px,7cqw);flex:none;border-radius:999px;background:#060608;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 1px 0 rgba(255,255,255,.05);margin:0 0 min(12px,3.5cqw)}
+
+/* رأس الجوال: أبيض */
+.rc-phone .rc-head{display:flex;align-items:center;gap:min(10px,2.9cqw);padding:0 2px min(12px,3.5cqw);border-bottom:1px solid rgba(255,255,255,.1)}
+.rc-phone .rc-head .mark{width:min(32px,9.4cqw);height:min(32px,9.4cqw);border-radius:min(10px,2.9cqw);flex:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 18px -4px rgba(236,72,153,.7)}
+.rc-phone .rc-head .mark .ico{width:min(17px,5cqw);height:min(17px,5cqw)}
+.rc-phone .rc-head b{display:block;color:#fff;font-size:min(15px,4.4cqw);line-height:1.3}
+.rc-phone .rc-head small{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.72);font-size:min(12px,3.5cqw);font-weight:600;line-height:1.4}
+.rc-phone .live-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#22C55E;flex:none;box-shadow:0 0 8px rgba(34,197,94,.9)}
+.rc-phone .live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22C55E;animation:rc-pulse 1.8s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes rc-pulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.2);opacity:0}}
+
+/* المحادثة */
+.rc-phone .chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:min(10px,2.9cqw);padding:min(14px,4.1cqw) 0 min(8px,2.4cqw)}
+.rc-phone .msg{max-width:86%;color:#fff;font-size:min(13.5px,3.97cqw);line-height:1.65;padding:min(9px,2.6cqw) min(12px,3.5cqw);border-radius:min(16px,4.7cqw);box-shadow:none}
+.rc-phone .msg .who{font-size:min(11px,3.25cqw);margin-bottom:1px;font-weight:700}
+/* فقاعة العميل: زجاج غامق شبه شفاف */
+.rc-phone .msg.in{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rc-phone .msg.in .who{color:rgba(255,255,255,.55)}
+/* فقاعة سند: إطار منوّر بوردي سند مع توهج خفيف */
+.rc-phone .msg.out.sanad{background:linear-gradient(160deg,rgba(236,72,153,.16),rgba(168,85,247,.10));border:1px solid rgba(244,114,182,.85);
+  box-shadow:0 0 16px -2px rgba(236,72,153,.45),inset 0 0 14px rgba(236,72,153,.14)}
+.rc-phone .msg.sanad .who{color:#F9A8D4}
+/* زر PDF: إطار منوّر بنفس لون سند */
+.rc-phone .doc-chip{display:flex;align-items:center;gap:min(7px,2cqw);margin-top:min(7px,2cqw);background:rgba(236,72,153,.10);color:#FBCFE8;
+  border:1px solid var(--sanad-glow);border-radius:min(11px,3.2cqw);padding:min(6px,1.8cqw) min(10px,2.9cqw);font-size:min(12.5px,3.7cqw);font-weight:700;
+  box-shadow:0 0 12px -2px rgba(236,72,153,.55),inset 0 0 8px rgba(236,72,153,.18)}
+.rc-phone .doc-chip .ico{width:min(16px,4.7cqw);height:min(16px,4.7cqw)}
+/* «مثال توضيحي» داخل البطاقة + شريط الجوال السفلي */
+.rc-phone .demo-tag{margin:0;text-align:center;color:rgba(255,255,255,.42);font-size:min(11px,3.25cqw);line-height:1.6}
+.rc-home{align-self:center;width:36%;height:4px;flex:none;border-radius:999px;background:rgba(255,255,255,.28);margin-top:min(8px,2.4cqw)}
+/* الجوال: البطاقة أصغر، قريب من حجم الجوال القديم (~250px عرض على شاشة 390) */
+@media (max-width:600px){
+  .rc-phone{--rc-width:min(262px,68vw);--rc-radius:30px}
+  .rc-phone .msg{font-size:max(10.5px,3.97cqw)}
+  .rc-phone .msg .who{font-size:max(9px,3.25cqw)}
+  .rc-phone .doc-chip{font-size:max(10px,3.7cqw)}
+}
+/* بدون WebGL: يبقى أسود معدني بتدرج بسيط */
+.reflective-card--flat .reflective-card__body{background:linear-gradient(160deg,#2a2930,#141318 60%,#1d1c22)}

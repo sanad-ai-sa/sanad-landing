@@ -20,7 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261202c">
+<link rel="stylesheet" href="assets/reflective-card.css?v=20261202c">
 </head>
 <body>
 <div class="flow" aria-hidden="true">
@@ -63,11 +64,17 @@
       </div>
 
       <div>
-        <div class="phone-stage">
-        <div class="phone" role="img" aria-label="مثال توضيحي لمحادثة: عميل يسأل عن صنف، وسند يرد بالتوفر والسعر ويرسل عرض سعر">
-          <div class="phone-head">
+        <div class="rc-stage">
+        <!-- جوال المحادثة = Reflective Card (React Bits, MIT + Commons Clause — assets/LICENSE_ReflectiveCard.md). بدون كاميرا. -->
+        <div class="reflective-card rc-phone" role="img" aria-label="مثال توضيحي لمحادثة: عميل يسأل عن صنف، وسند يرد بالتوفر والسعر ويرسل عرض سعر"
+             data-reflective='{"theme":"dark","videoSrc":"assets/reflection-night.mp4","tint":"#ffffff","metalness":1,"roughness":0.3,"blurStrength":6,"grayscale":1,"warp":0.6,"warpScale":1,"shine":1,"bevel":3,"glare":0.5,"enableTilt":true,"tiltStrength":12,"touchTiltStrength":4,"radius":36,"baseLevel":0.6}'>
+        <div class="reflective-card__body">
+        <canvas class="reflective-card__canvas" aria-hidden="true"></canvas>
+        <div class="reflective-card__content" dir="rtl">
+          <span class="rc-island" aria-hidden="true"></span>
+          <div class="rc-head">
             <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span>
-            <div><b>متجرك</b><small>● متصل الآن</small></div>
+            <div><b>متجرك</b><small><span class="live-dot" aria-hidden="true"></span>متصل الآن</small></div>
           </div>
           <div class="chat" id="chat" aria-hidden="true">
             <div class="msg in"><span class="who">عميل</span>السلام عليكم، عندكم عطر العود 100 مل؟</div>
@@ -77,10 +84,13 @@
               <div class="doc-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/></svg>عرض سعر · PDF</div>
             </div>
           </div>
+          <p class="demo-tag">مثال توضيحي</p>
+          <span class="rc-home" aria-hidden="true"></span>
         </div>
-        <img class="phone-frame" src="assets/phone_frame.png" alt="" aria-hidden="true" width="572" height="1024">
+        <span class="reflective-card__rim"></span>
         </div>
-        <p class="demo-tag">مثال توضيحي</p>
+        </div>
+        </div>
       </div>
     </div>
   </section>
@@ -288,5 +298,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/reflective-card.js?v=20261202c" defer></script>
 </body>
 </html>
