@@ -3,15 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com 'sha256-U9+lOaT7XJF1As7ajAi/6rdpYsT4kiKkSNpMCl0YxIw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://apis.google.com https://ig.maladel.com; frame-src https://gen-lang-client-0405788426.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>دخول المشتركين | سَنَد</title>
 <meta name="description" content="لوحة مشتركي سَنَد: ملخص حركة أعمالك وتقاريرك.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- منع فتح الصفحة داخل إطار (clickjacking): الصفحة مخفية لين يتأكد frame-guard.js إنها مو في إطار -->
+<style id="fg">html{display:none!important}</style>
+<script src="assets/frame-guard.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261118c">
+<link rel="stylesheet" href="assets/style.css?v=20261207a">
 </head>
 <body>
 <div class="flow" aria-hidden="true">
@@ -41,7 +46,7 @@
     <div class="auth-card">
       <h1>الدخول قيد التجهيز</h1>
       <p class="sub">نجهّز الدخول الآمن للوحة المشتركين. للاشتراك أو أي استفسار كلّمنا في الواتساب.</p>
-      <a class="btn btn-wa w100" data-wa="أبغى أشترك في سَنَد" href="https://wa.me/966566566977">كلّم سند في الواتساب</a>
+      <a class="btn btn-wa w100" data-wa="ارغب في الاشتراك بخدمات سند" href="https://wa.me/966566566977">كلّم سند في الواتساب</a>
     </div>
   </div>
 
@@ -49,13 +54,10 @@
   <div id="v-auth" class="auth hidden">
     <div class="auth-card">
       <h1 id="auth-title">دخول المشتركين</h1>
-      <p class="sub">سجّل بحساب قوقل أو فيسبوك أو ببريدك. اللوحة تفتح بعد تفعيل اشتراكك.</p>
+      <p class="sub">سجّل بحساب قوقل أو ببريدك. اللوحة تفتح بعد تفعيل اشتراكك.</p>
       <div class="social">
         <button id="g-btn" class="sbtn" type="button" aria-label="الدخول بحساب قوقل" title="قوقل">
           <svg class="sico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-        </button>
-        <button id="f-btn" class="sbtn" type="button" aria-label="الدخول بحساب فيسبوك" title="فيسبوك">
-          <svg class="sico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path fill="#fff" d="M30.9 30.4l1-6.4h-6.2v-4.2c0-1.8.9-3.5 3.6-3.5h2.8v-5.5s-2.6-.4-5-.4c-5.1 0-8.5 3.1-8.5 8.7V24H13v6.4h5.6V46c1.1.2 2.3.3 3.5.3s2.4-.1 3.5-.3V30.4h5.3z"/></svg>
         </button>
       </div>
       <div class="or">أو بالبريد الإلكتروني</div>
@@ -90,13 +92,13 @@
   <div id="v-choose" class="auth hidden">
     <div class="auth-card" style="max-width:520px">
       <span class="pill wait" id="c-state">أهلاً بك</span>
-      <h1 style="margin-top:12px">اختر باقتك</h1>
-      <p class="sub">اختر باقتك، وبعدها نكمل مع سند في الواتساب لتجهيز حسابك.</p>
-      <div class="choice" role="radiogroup" aria-label="الباقة">
-        <label class="opt"><input type="radio" name="plan" value="stores"><span><b>باقة المتاجر</b><small>لمتاجر سلة وزد · 260 ريال شهرياً بدل 390</small></span></label>
-        <label class="opt"><input type="radio" name="plan" value="social"><span><b>باقة البائع الاجتماعي</b><small>انستقرام وتيك توك وإعلانات قوقل · 195 ريال شهرياً بدل 290</small></span></label>
+      <h1 style="margin-top:12px">اختر مستواك</h1>
+      <p class="sub">اختر المستوى اللي يناسبك، وبعدها نكمل مع سند في الواتساب لتجهيز حسابك.</p>
+      <div class="choice" role="radiogroup" aria-label="المستوى">
+        <label class="opt"><input type="radio" name="plan" value="social"><span><b>الخدمة الذاتية على رقم سند</b><small>للبائعين في السوشال وأصحاب الشغل الشخصي · ابتداءً من 99 ريال شهرياً</small></span></label>
+        <label class="opt"><input type="radio" name="plan" value="stores"><span><b>خطك الخاص</b><small>لمتاجر سلة واللي عندهم عملاء · السعر حسب احتياجك</small></span></label>
       </div>
-      <p class="fine">سعر الإطلاق لأول 30 عميل.</p>
+      <p class="fine">الاشتراك شهري، والإلغاء في أي وقت.</p>
       <button id="c-go" class="btn btn-wa btn-lg w100" type="button">كمّل مع سند في الواتساب</button>
       <p id="c-err" class="err" role="alert"></p>
       <p class="fine" style="margin-top:10px">رمز حسابك: <b id="c-code" dir="ltr">—</b></p>
@@ -108,7 +110,7 @@
     <div class="wrap">
       <div class="dash-head">
         <div><h1 id="d-store">لوحتك</h1><span class="pill on" id="d-plan">مشترك</span></div>
-        <span class="pill" id="d-updated">آخر تحديث: —</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn btn-ghost" href="connect-instagram.html">اربط انستقرام</a><span class="pill" id="d-updated">آخر تحديث: —</span></span>
       </div>
       <div class="kpis">
         <div class="kpi"><span>رسائل اليوم</span><b id="k-msgs">—</b></div>
@@ -137,11 +139,33 @@
   </div>
 
   <div id="v-error" class="auth hidden">
-    <div class="auth-card"><h1>صار خطأ</h1><p class="sub" id="x-msg">حدّث الصفحة وحاول مرة ثانية.</p><button class="btn btn-ghost w100" type="button" onclick="location.reload()">تحديث</button></div>
+    <div class="auth-card"><h1>صار خطأ</h1><p class="sub" id="x-msg">حدّث الصفحة وحاول مرة ثانية.</p><button class="btn btn-ghost w100" type="button" data-reload>تحديث</button></div>
   </div>
 </main>
 
+<footer class="site-foot">
+  <svg class="foot-line" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="flg" x1="0" x2="1"><stop offset="0" stop-color="#EC4899" stop-opacity="0"/><stop offset=".3" stop-color="#EC4899" stop-opacity=".5"/><stop offset=".65" stop-color="#A855F7" stop-opacity=".5"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></linearGradient></defs><path d="M0 26 C 300 6, 560 38, 820 20 S 1340 4, 1600 22" fill="none" stroke="url(#flg)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-brand">
+      <a class="brand" href="./" aria-label="سَنَد — الصفحة الرئيسية"><span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span><span>سَنَد</span></a>
+      <p>موظف المبيعات الرقمي لمتجرك على الواتساب</p>
+    </div>
+    <nav class="foot-col" aria-label="روابط الموقع">
+      <p class="foot-h">روابط</p>
+      <a href="./#how">كيف يشتغل</a><a href="./#pricing">المستويات</a><a href="./#faq">الأسئلة</a><a href="app.html">دخول المشتركين</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h">تواصل</p>
+      <a class="foot-ico wa" href="https://wa.me/966566566977" target="_blank" rel="noopener" aria-label="واتساب سند"><span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3z"/></svg></span><span dir="ltr">+966 56 656 6977</span></a>
+      <a class="foot-ico mail" href="mailto:adel@maladel.com" aria-label="البريد الإلكتروني"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></span><span dir="ltr">adel@maladel.com</span></a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yr">2026</span> سند</span><span class="dot" aria-hidden="true">·</span><span>جميع الحقوق محفوظة</span><span class="dot" aria-hidden="true">·</span><nav aria-label="روابط قانونية"><a href="privacy.html">الخصوصية</a><span class="dot" aria-hidden="true">·</span><a href="terms.html">الشروط</a><span class="dot" aria-hidden="true">·</span><a href="refund.html">الإلغاء والاسترجاع</a><span class="dot" aria-hidden="true">·</span><a href="data-deletion.html">حذف البيانات</a></nav>
+  </div>
+</footer>
+
 <script src="assets/site.js" defer></script>
-<script type="module" src="assets/app.js?v=20261118c"></script>
+<script type="module" src="assets/app.js?v=20261207b"></script>
 </body>
 </html>

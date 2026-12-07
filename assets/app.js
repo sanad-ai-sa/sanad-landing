@@ -8,7 +8,7 @@ const views = ["v-loading", "v-off", "v-auth", "v-verify", "v-choose", "v-dash",
 const show = (id) => views.forEach((v) => $(v).classList.toggle("hidden", v !== id));
 const WA = "966566566977";
 const Q = new URLSearchParams(location.search);
-const PLANS = { stores: "باقة المتاجر", social: "باقة البائع الاجتماعي" };
+const PLANS = { social: "الخدمة الذاتية على رقم سند", stores: "خطك الخاص" };   // القيم stores/social نفسها عشان firestore.rules والمشتركين الحاليين
 const accountCode = (uid) => "SND-" + String(uid).replace(/[^A-Za-z0-9]/g, "").slice(0, 6).toUpperCase();
 const num = (v) => (typeof v === "number" && isFinite(v) ? new Intl.NumberFormat("ar-SA-u-nu-latn").format(v) : "—");
 const txt = (el, v) => { el.textContent = v == null || v === "" ? "—" : String(v); };
@@ -24,7 +24,6 @@ const AR = {
   "auth/popup-closed-by-user": "تم إغلاق نافذة قوقل قبل إكمال الدخول.",
   "auth/network-request-failed": "تأكد من اتصالك بالإنترنت.",
   "auth/account-exists-with-different-credential": "بريدك مسجل عندنا بطريقة ثانية. ادخل بقوقل أو بالبريد.",
-  "fb/no-email": "حساب فيسبوك هذا ما فيه بريد إلكتروني. ادخل بقوقل أو بالبريد.",
   "auth/unauthorized-domain": "هذا النطاق غير مصرّح له بالدخول بعد.",
 };
 const errText = (e) => AR[e && e.code] || "ما قدرنا نكمل الطلب. حاول مرة ثانية.";
@@ -72,17 +71,6 @@ async function start() {
     }
   };
 
-  $("f-btn").onclick = async () => {
-    $("a-err").textContent = "";
-    const p = new A.FacebookAuthProvider();
-    p.addScope("email");
-    try { await A.signInWithPopup(auth, p); }
-    catch (e) {
-      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") await A.signInWithRedirect(auth, p);
-      else $("a-err").textContent = errText(e);
-    }
-  };
-
   $("f-auth").onsubmit = async (ev) => {
     ev.preventDefault();
     const email = $("a-email").value.trim(), pass = $("a-pass").value, name = $("a-name").value.trim();
@@ -123,7 +111,7 @@ async function start() {
   // ── routing by auth state ──
   A.onAuthStateChanged(auth, (u) => route(u));
 
-  // إذا سجّل دخوله من هذي الصفحة بدون ما يختار باقة، نرجعه للموقع عادي.
+  // إذا سجّل دخوله من هذي الصفحة بدون ما يختار مستوى، نرجعه للموقع عادي.
   let sawAuth = false;
   async function route(u) {
     $("who").classList.toggle("hidden", !u);
@@ -131,7 +119,6 @@ async function start() {
     if (!u) { sawAuth = true; setMode("in"); return show("v-auth"); }
     txt($("who"), u.email);
     const prov = (u.providerData[0] && u.providerData[0].providerId) || "password";
-    if (prov === "facebook.com" && !u.email) { await A.signOut(auth); setTimeout(() => { $("a-err").textContent = AR["fb/no-email"]; }, 300); return; }
     if (prov === "password" && !u.emailVerified) { txt($("v-email"), u.email); return show("v-verify"); }
     show("v-loading");
     try {
@@ -163,24 +150,25 @@ async function start() {
     return data;
   }
 
-  // بعد الدخول وقبل التفعيل: يختار الباقة وطريقة البدء، وبعدها يكمل مع سند في الواتساب برمز حسابه.
+  // بعد الدخول وقبل التفعيل: يختار المستوى وطريقة البدء، وبعدها يكمل مع سند في الواتساب برمز حسابه.
   function choose(u, prof) {
     const code = accountCode(u.uid);
     $("c-code").textContent = code;
     const first = String(u.displayName || (prof && prof.name) || "").trim().split(/\s+/)[0];
-    $("c-state").textContent = prof && prof.plan ? "اخترت " + (PLANS[prof.plan] || "باقة") + " · بانتظار التفعيل" : (first ? "أهلاً " + first : "أهلاً بك");
+    $("c-state").textContent = prof && prof.plan ? "اخترت " + (PLANS[prof.plan] || "مستوى") + " · بانتظار التفعيل" : (first ? "أهلاً " + first : "أهلاً بك");
     const want = Q.get("plan") || (prof && prof.plan);
     document.querySelectorAll('#v-choose input[name="plan"]').forEach((r) => { r.checked = r.value === want; });
     $("c-err").textContent = "";
     $("c-go").onclick = async () => {
       const plan = (document.querySelector('#v-choose input[name="plan"]:checked') || {}).value;
-      if (!PLANS[plan]) return ($("c-err").textContent = "اختر الباقة أولاً.");
+      if (!PLANS[plan]) return ($("c-err").textContent = "اختر المستوى أولاً.");
       $("c-go").disabled = true;
       try {
         await F.updateDoc(F.doc(db, "profiles", u.uid), { plan, intent: "subscribe", chosenAt: F.serverTimestamp() });
       } catch (e) { console.warn("profile choice not saved", e && e.code); }   // ما يوقف التحويل للواتساب
       const name = String(u.displayName || (prof && prof.name) || "").slice(0, 60);
-      const msg = "السلام عليكم، أبغى أشترك في " + PLANS[plan] + "."
+      const msg = "ارغب في الاشتراك بخدمات سند"
+        + "\nالمستوى: " + PLANS[plan]
         + (name ? "\nاسمي: " + name : "") + "\nبريدي: " + u.email + "\nرمز حسابي: " + code;
       location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
       setTimeout(() => { $("c-go").disabled = false; }, 4000);
@@ -191,7 +179,7 @@ async function start() {
   async function dashboard(u, m) {
     const s = m.summary || {};
     txt($("d-store"), m.storeName || "لوحتك");
-    txt($("d-plan"), ["social", "195", "290", "690"].includes(String(m.plan)) ? "باقة البائع الاجتماعي" : "باقة المتاجر");
+    txt($("d-plan"), ["social", "195", "290", "690"].includes(String(m.plan)) ? PLANS.social : PLANS.stores);
     const up = s.updatedAt && s.updatedAt.toDate ? s.updatedAt.toDate() : null;
     $("d-updated").textContent = "آخر تحديث: " + (up ? up.toLocaleString("ar-SA-u-nu-latn", { dateStyle: "medium", timeStyle: "short" }) : "—");
     txt($("k-msgs"), num(s.today && s.today.messages));

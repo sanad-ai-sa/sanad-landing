@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com 'sha256-U9+lOaT7XJF1As7ajAi/6rdpYsT4kiKkSNpMCl0YxIw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://apis.google.com https://ig.maladel.com; frame-src https://gen-lang-client-0405788426.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ربط المتجر | سَنَد</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -28,6 +30,7 @@
 </main>
 <script type="module">
 // صفحة استقبال موافقة سلة: تحط {code, state} في Firestore (salla_auth) وبس.
+// state اختياري (19-11): التثبيت من صفحة التطبيق في سلة يجي بدونه، ومسؤول المفاتيح يطابق المتجر برابطه.
 // ما فيها أي سر: الرمز لحاله ما يفيد بدون مفتاح التطبيق السري المحفوظ عندنا.
 import { firebaseConfig } from "../assets/firebase-config.js";
 const V = "10.12.0";
@@ -38,7 +41,7 @@ const code = q.get("code") || "", state = q.get("state") || "";
 history.replaceState(null, "", location.pathname);   // نشيل الرمز من شريط العنوان
 if (q.get("error")) {
   show("✋", "ما تم الربط", "تم إلغاء الموافقة. تقدر ترجع للرابط اللي وصلك وتوافق من جديد.");
-} else if (!/^[A-Za-z0-9._~-]{8,512}$/.test(code) || !/^[a-z0-9_-]{8,128}$/.test(state)) {
+} else if (!/^[A-Za-z0-9._~-]{8,512}$/.test(code) || (state !== "" && !/^[a-z0-9_-]{8,128}$/.test(state))) {
   show("⚠️", "الرابط غير مكتمل", "افتح رابط الربط اللي وصلك من سند مرة ثانية.");
 } else {
   try {

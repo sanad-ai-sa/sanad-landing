@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll): ملفات تبقى في الريبو بس ما تنشر في الموقع
+exclude:
+  - firestore.rules

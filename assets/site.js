@@ -7,6 +7,9 @@
     a.rel = "noopener";
   });
 
+  // أزرار «تحديث» بدون onclick مضمّن (CSP يمنعه)
+  document.querySelectorAll("[data-reload]").forEach((b) => b.addEventListener("click", () => location.reload()));
+
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = String(new Date().getFullYear());
 
@@ -84,23 +87,4 @@
     const start = parseFloat(curtain.dataset.start);
     setPos(isNaN(start) ? 50 : start);
   });
-
-  // savings calculator: user's own numbers, honest difference
-  const n = document.getElementById("c-n");
-  if (n) {
-    const s = document.getElementById("c-s"), p = document.getElementById("c-p");
-    const fmt = (v) => new Intl.NumberFormat("ar-SA-u-nu-latn").format(Math.round(v)) + " ريال";
-    const calc = () => {
-      const count = Number(n.value) || 0;
-      const salary = Math.max(0, Number(s.value) || 0);
-      const plan = Number(p.value) || 390;
-      const cost = count * salary;
-      document.getElementById("c-n-out").textContent = String(count);
-      document.getElementById("c-cost").textContent = fmt(cost);
-      document.getElementById("c-plan").textContent = fmt(plan);
-      document.getElementById("c-diff").textContent = (cost - plan < 0 ? "−" : "") + fmt(Math.abs(cost - plan));
-    };
-    [n, s, p].forEach((el) => el.addEventListener("input", calc));
-    calc();
-  }
 })();
