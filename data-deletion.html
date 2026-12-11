@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261207a">
+<link rel="stylesheet" href="assets/style.css?v=20261211c">
 
 </head>
 <body>
@@ -23,7 +23,7 @@
   <svg class="f3" viewBox="0 0 1600 260" preserveAspectRatio="none"><defs><linearGradient id="lg3" x1="0" x2="1"><stop offset="0" stop-color="#FB923C" stop-opacity="0"/><stop offset=".4" stop-color="#F472B6" stop-opacity=".38"/><stop offset=".75" stop-color="#8B5CF6" stop-opacity=".38"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></linearGradient></defs><path stroke="url(#lg3)" d="M0 150 C 280 40, 600 230, 880 120 S 1380 30, 1600 140"/></svg>
 </div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./" aria-label="سَنَد — الصفحة الرئيسية"><span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span><span>سَنَد<small>موظف المبيعات الرقمي</small></span></a>
+  <a class="brand" href="./" aria-label="سَنَد — الصفحة الرئيسية"><span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span><span>سَنَد<small>سكرتيرك اللي ما ينسى</small></span></a>
   <nav class="nav"><a class="btn btn-ghost" href="data-deletion-en.html" hreflang="en" lang="en">English</a><a class="btn btn-ghost" href="./">الرئيسية</a></nav>
 </div></header>
 <main id="main" class="doc glass">
@@ -41,10 +41,16 @@
 .del-status input{flex:1 1 220px}
 </style>
 <h1>حذف البيانات</h1>
-<p class="meta">آخر تحديث: 7 ديسمبر 2026</p>
+<p class="meta">آخر تحديث: 11 ديسمبر 2026</p>
 <p>تقدر تطلب حذف بياناتك من خدمة «سَنَد» في أي وقت، ومنها البيانات اللي وصلتنا من انستقرام: معرّفك واسم المستخدم والرسائل اللي تبادلتها مع سند ورمز الوصول (لو كنت ربطت حسابك).</p>
+<h2 id="subscriber">مشترك سند («سند» و«خطك الخاص»)</h2>
+<ul>
+<li>تطلب حذف بياناتك ومساحتك كلها (دليلك وقيودك وذاكرتك وملفاتك ومحادثاتك) برسالة واتساب من نفس رقم جوالك المشترك على <span dir="ltr">+966 56 656 6977</span> (<a data-wa="أبي أحذف بياناتي ومساحتي في سند" href="https://wa.me/966566566977">فتح المحادثة</a>)، أو بالبريد <a href="mailto:adel@maladel.com" dir="ltr">adel@maladel.com</a> بعنوان «حذف بيانات» ورقم جوالك.</li>
+<li>الطلب من نفس رقمك يكفي نتأكد إنه منك، ونحذف بياناتك خلال 30 يوم، إلا اللي يلزمنا النظام بالاحتفاظ فيه (مثل الفواتير).</li>
+<li>وبدون طلب: إذا عدّى شهر على انتهاء اشتراكك بدون تجديد، تنمسح بياناتك تلقائيًا، ويوصلك تنبيه قبلها بأسبوع وقبلها بيوم.</li>
+</ul>
 <div id="del-result" class="del-msg" role="status" aria-live="polite" hidden></div>
-<h2>اطلب الحذف</h2>
+<h2>اطلب حذف بيانات انستقرام</h2>
 <form id="del-form" class="del-form" data-api="https://ig.maladel.com" data-lang="ar" novalidate>
   <label for="handle">اسم المستخدم في انستقرام</label>
   <input id="handle" name="handle" dir="ltr" autocomplete="username" placeholder="@username" required maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}">
@@ -60,7 +66,7 @@
 <li>يوصلك رمز متابعة، تقدر تشوف فيه حالة طلبك من هالصفحة.</li>
 <li>نتحقق إن الطلب من صاحب الحساب، وممكن نتواصل معك على الوسيلة اللي كتبتها.</li>
 <li>نحذف بياناتك من أنظمتنا خلال 30 يوم، إلا اللي يلزمنا النظام بالاحتفاظ فيه.</li>
-<li>إذا كنت ربطت حساب انستقرام، تقدر تلغي الربط فوراً: تشيل تطبيق سند من إعدادات نشاطك التجاري في ميتا (Meta Business Suite)، أو تكلمنا ونلغيه لك.</li>
+<li>إذا كنت ربطت حساب انستقرام، تقدر تفك الربط فوراً: تشيل تطبيق سند من إعدادات نشاطك التجاري في ميتا (Meta Business Suite)، أو تكلمنا ونفكّه لك.</li>
 </ul>
 <h2>تابع طلبك</h2>
 <div class="del-status">
@@ -73,11 +79,11 @@
   <div class="wrap foot-grid">
     <div class="foot-col foot-brand">
       <a class="brand" href="./" aria-label="سَنَد — الصفحة الرئيسية"><span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span><span>سَنَد</span></a>
-      <p>موظف المبيعات الرقمي لمتجرك على الواتساب</p>
+      <p>سكرتيرك اللي ما ينسى على الواتساب</p>
     </div>
     <nav class="foot-col" aria-label="روابط الموقع">
       <p class="foot-h">روابط</p>
-      <a href="./#how">كيف يشتغل</a><a href="./#pricing">المستويات</a><a href="faq.html">الأسئلة</a><a href="app.html">دخول المشتركين</a>
+      <a href="./#how">كيف يشتغل</a><a href="./#pricing">الباقات</a><a href="./#faq">الأسئلة</a><a href="app.html">دخول المشتركين</a>
     </nav>
     <div class="foot-col">
       <p class="foot-h">تواصل</p>
@@ -86,7 +92,7 @@
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© <span id="yr">2026</span> سند</span><span class="dot" aria-hidden="true">·</span><span>جميع الحقوق محفوظة</span><span class="dot" aria-hidden="true">·</span><nav aria-label="روابط قانونية"><a href="privacy.html">الخصوصية</a><span class="dot" aria-hidden="true">·</span><a href="terms.html">الشروط</a><span class="dot" aria-hidden="true">·</span><a href="refund.html">الإلغاء والاسترجاع</a><span class="dot" aria-hidden="true">·</span><a href="data-deletion.html">حذف البيانات</a></nav>
+    <span>© <span id="yr">2026</span> سند</span><span class="dot" aria-hidden="true">·</span><span>جميع الحقوق محفوظة</span><span class="dot" aria-hidden="true">·</span><nav aria-label="روابط قانونية"><a href="privacy.html">الخصوصية</a><span class="dot" aria-hidden="true">·</span><a href="terms.html">الشروط</a><span class="dot" aria-hidden="true">·</span><a href="refund.html">الاسترجاع</a><span class="dot" aria-hidden="true">·</span><a href="data-deletion.html">حذف البيانات</a></nav>
     <p class="foot-provider" style="flex-basis:100%;margin:6px 0 0">مقدّم الخدمة: عبدالعزيز عادل الغامدي — وثيقة عمل حر <span dir="ltr">FL-889969897</span></p>
   </div>
 </footer>
