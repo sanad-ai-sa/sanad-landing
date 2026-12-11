@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261211e">
-<link rel="stylesheet" href="assets/reflective-card.css?v=20261202c">
+<link rel="stylesheet" href="assets/style.css?v=20261211g">
+<link rel="stylesheet" href="assets/reflective-card.css?v=20261211g">
 </head>
 <body>
 <div class="flow" aria-hidden="true">
@@ -74,7 +74,7 @@
       <div>
         <div class="rc-stage">
         <!-- Chat phone = Reflective Card (React Bits, MIT + Commons Clause — assets/LICENSE_ReflectiveCard.md). No camera. -->
-        <div class="reflective-card rc-phone" role="img" aria-label="Illustrative chat: a customer asks about a product, and Sanad replies with availability and price, then sends a quote"
+        <div class="reflective-card rc-phone" role="img" aria-label="Illustrative chat: a subscriber logs a sale and an expense with Sanad, then asks for the weekly report and Sanad sends it as a PDF"
              data-reflective='{"theme":"dark","videoSrc":"assets/reflection-night.mp4","tint":"#ffffff","metalness":1,"roughness":0.3,"blurStrength":6,"grayscale":1,"warp":0.6,"warpScale":1,"shine":1,"bevel":3,"glare":0.5,"enableTilt":true,"tiltStrength":12,"touchTiltStrength":4,"radius":36,"baseLevel":0.6}'>
         <div class="reflective-card__body">
         <canvas class="reflective-card__canvas" aria-hidden="true"></canvas>
@@ -82,14 +82,17 @@
           <span class="rc-island" aria-hidden="true"></span>
           <div class="rc-head">
             <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span>
-            <div><b>Your store</b><small><span class="live-dot" aria-hidden="true"></span>Online now</small></div>
+            <div><b>Sanad</b><small><span class="live-dot" aria-hidden="true"></span>Online now</small></div>
           </div>
           <div class="chat" id="chat" aria-hidden="true">
-            <div class="msg in"><span class="who">Customer</span>Hi, do you have the 100 ml oud perfume?</div>
-            <div class="msg out sanad"><span class="who">Sanad</span>Hi, welcome! Yes, it’s in stock at 180 SAR. Shall I send you the order link?</div>
-            <div class="msg in"><span class="who">Customer</span>I’d like 3, and I need a quote for my company</div>
-            <div class="msg out sanad"><span class="who">Sanad</span>Sure, here’s the quote for 3:
-              <div class="doc-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/></svg>Quote · PDF</div>
+            <div class="msg out me">Log it: designed a logo for Abu Fahad, 350 cash</div>
+            <div class="msg in sanad"><span class="who">Sanad</span>Logged entry 1: sale, 350 cash</div>
+            <div class="msg out me">Paid 80 for a Canva subscription</div>
+            <div class="msg in sanad"><span class="who">Sanad</span>Logged entry 2: expense, 80</div>
+            <div class="msg out me">Weekly report</div>
+            <div class="msg in sanad"><span class="who">Sanad</span>
+              <div class="doc-chip doc-file"><span class="doc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z M14 3v5h5"/></svg><i>PDF</i></span><span class="doc-meta"><b><bdi>weekly-report.pdf</bdi></b><small>2 pages · 84 KB · PDF</small></span></div>
+              Weekly report
             </div>
           </div>
           <p class="demo-tag">Illustrative example</p>
@@ -193,18 +196,6 @@
       </div>
 
       <p class="cv-caption">Enjoy your time once the deal is closed… <em class="grad-text">and let Sanad and its team carry it out.</em></p>
-      <div class="self-demo glass" aria-label="Illustrative example: a Sanad plan subscriber records a sale and an expense, then asks for the weekly report">
-        <p class="self-demo-h">And with the Sanad plan, you’re the one who talks to it</p>
-        <div class="self-chat">
-          <p class="m me">Record: designed a logo for Abu Fahad, 350, cash</p>
-          <p class="m sanad">Recorded 👍 Entry 1: 📒 Sale, 350 SAR cash, logo design, from Abu Fahad</p>
-          <p class="m me">Paid 80 for a Canva subscription</p>
-          <p class="m sanad">Recorded 👍 Entry 2: 💸 Expense, 80 SAR: Canva subscription</p>
-          <p class="m me">Weekly report</p>
-          <p class="m sanad file">📄 Weekly report PDF: your sales and expenses from your entries</p>
-        </div>
-        <p class="demo-tag">Illustrative example</p>
-      </div>
       <noscript><style>.curtain{display:block;cursor:auto}.curtain .layer-after{clip-path:none}.curtain .handle{display:none}</style></noscript>
     </div>
   </section>
@@ -362,6 +353,7 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/cards.js?v=20261211g" defer></script>
 <script src="assets/reflective-card.js?v=20261202c" defer></script>
 </body>
 </html>

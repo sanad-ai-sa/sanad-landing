@@ -50,18 +50,24 @@ R('<p class="note">اشتراك شهري: تدفع يتفعّل، وما تدف�
   '<p class="note">Monthly subscription: pay and it’s active, don’t pay and it stops · Renew and your data is back just as it was</p>')
 R('<!-- جوال المحادثة = Reflective Card (React Bits, MIT + Commons Clause — assets/LICENSE_ReflectiveCard.md). بدون كاميرا. -->',
   '<!-- Chat phone = Reflective Card (React Bits, MIT + Commons Clause — assets/LICENSE_ReflectiveCard.md). No camera. -->')
-R('aria-label="مثال توضيحي لمحادثة: عميل يسأل عن صنف، وسند يرد بالتوفر والسعر ويرسل عرض سعر"',
-  'aria-label="Illustrative chat: a customer asks about a product, and Sanad replies with availability and price, then sends a quote"')
+R('aria-label="مثال توضيحي لمحادثة: مشترك يوثّق مع سند بيعة ومصروف، ويطلب تقرير الأسبوع فيرسله له سند PDF"',
+  'aria-label="Illustrative chat: a subscriber logs a sale and an expense with Sanad, then asks for the weekly report and Sanad sends it as a PDF"')
 R('<div class="reflective-card__content" dir="rtl">', '<div class="reflective-card__content" dir="ltr">')
-R('<div><b>متجرك</b><small><span class="live-dot" aria-hidden="true"></span>متصل الآن</small></div>',
-  '<div><b>Your store</b><small><span class="live-dot" aria-hidden="true"></span>Online now</small></div>')
-R('<span class="who">عميل</span>السلام عليكم، عندكم عطر العود 100 مل؟', '<span class="who">Customer</span>Hi, do you have the 100 ml oud perfume?')
-R('<span class="who">سند</span>وعليكم السلام، حياك الله. متوفر، وسعره 180 ريال. تبي أرسل لك رابط الطلب؟',
-  '<span class="who">Sanad</span>Hi, welcome! Yes, it’s in stock at 180 SAR. Shall I send you the order link?')
-R('<span class="who">عميل</span>أبي 3 حبات، وأبي عرض سعر للشركة', '<span class="who">Customer</span>I’d like 3, and I need a quote for my company')
-R('<span class="who">سند</span>أبشر، هذا عرض السعر لـ 3 حبات:', '<span class="who">Sanad</span>Sure, here’s the quote for 3:')
-R('</svg>عرض سعر · PDF</div>', '</svg>Quote · PDF</div>')
-R('<p class="demo-tag">مثال توضيحي</p>', '<p class="demo-tag">Illustrative example</p>', 2)
+R('<div><b>سند</b><small><span class="live-dot" aria-hidden="true"></span>متصل الآن</small></div>',
+  '<div><b>Sanad</b><small><span class="live-dot" aria-hidden="true"></span>Online now</small></div>')
+R('<div class="msg out me">وثّق: صممت شعار لأبو فهد بـ350 كاش', '<div class="msg out me">Log it: designed a logo for Abu Fahad, 350 cash')
+R('<span class="who">سند</span>وثّقت قيد 1: بيع 350 كاش', '<span class="who">Sanad</span>Logged entry 1: sale, 350 cash')
+R('<div class="msg out me">دفعت 80 اشتراك كانفا', '<div class="msg out me">Paid 80 for a Canva subscription')
+R('<span class="who">سند</span>وثّقت قيد 2: مصروف 80', '<span class="who">Sanad</span>Logged entry 2: expense, 80')
+R('<div class="msg in sanad"><span class="who">سند</span>\n', '<div class="msg in sanad"><span class="who">Sanad</span>\n')
+R('<div class="msg out me">تقرير الأسبوع', '<div class="msg out me">Weekly report')
+R('<b><bdi>تقرير-الأسبوع.pdf</bdi></b><small>صفحتين · 84 ك.ب · PDF</small>', '<b><bdi>weekly-report.pdf</bdi></b><small>2 pages · 84 KB · PDF</small>')
+R('''</span></div>
+              تقرير الأسبوع
+            </div>''', '''</span></div>
+              Weekly report
+            </div>''')
+R('<p class="demo-tag">مثال توضيحي</p>', '<p class="demo-tag">Illustrative example</p>')
 
 # ── قبل وبعد
 R('<span class="eyebrow">بدون سند · مع سند</span>', '<span class="eyebrow">Without Sanad · With Sanad</span>')
@@ -97,15 +103,6 @@ R('<p class="cv-line">سند يتابع عملاءك… وأنت تفكّر في
 R('aria-label="قارن بين بدون سند ومع سند"', 'aria-label="Compare without Sanad and with Sanad"')
 R('<p class="cv-caption">استمتع بوقتك بعد إبرام صفقاتك… <em class="grad-text">واترك سند وفريق عمله يقومون بتنفيذها.</em></p>',
   '<p class="cv-caption">Enjoy your time once the deal is closed… <em class="grad-text">and let Sanad and its team carry it out.</em></p>')
-R('aria-label="مثال توضيحي: مشترك باقة «سند» يوثّق بيعة ومصروف ويطلب تقرير الأسبوع"',
-  'aria-label="Illustrative example: a Sanad plan subscriber records a sale and an expense, then asks for the weekly report"')
-R('<p class="self-demo-h">ومع باقة «سند»: أنت اللي تكلّمه</p>', '<p class="self-demo-h">And with the Sanad plan, you’re the one who talks to it</p>')
-R('<p class="m me">وثّق: صممت شعار لأبو فهد بـ350، كاش</p>', '<p class="m me">Record: designed a logo for Abu Fahad, 350, cash</p>')
-R('<p class="m sanad">وثّقت 👍 قيد 1: 📒 بيع 350 ريال كاش، تصميم شعار، من أبو فهد</p>', '<p class="m sanad">Recorded 👍 Entry 1: 📒 Sale, 350 SAR cash, logo design, from Abu Fahad</p>')
-R('<p class="m me">دفعت 80 اشتراك كانفا</p>', '<p class="m me">Paid 80 for a Canva subscription</p>')
-R('<p class="m sanad">وثّقت 👍 قيد 2: 💸 مصروف 80 ريال: اشتراك كانفا</p>', '<p class="m sanad">Recorded 👍 Entry 2: 💸 Expense, 80 SAR: Canva subscription</p>')
-R('<p class="m me">تقرير الأسبوع</p>', '<p class="m me">Weekly report</p>')
-R('<p class="m sanad file">📄 تقرير الأسبوع PDF: مبيعاتك ومصروفاتك من قيودك</p>', '<p class="m sanad file">📄 Weekly report PDF: your sales and expenses from your entries</p>')
 
 # ── كيف يشتغل
 R('<span class="eyebrow">كيف يشتغل</span>', '<span class="eyebrow">How it works</span>')

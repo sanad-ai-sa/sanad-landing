@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261211e">
-<link rel="stylesheet" href="assets/reflective-card.css?v=20261202c">
+<link rel="stylesheet" href="assets/style.css?v=20261211g">
+<link rel="stylesheet" href="assets/reflective-card.css?v=20261211g">
 </head>
 <body>
 <div class="flow" aria-hidden="true">
@@ -74,7 +74,7 @@
       <div>
         <div class="rc-stage">
         <!-- جوال المحادثة = Reflective Card (React Bits, MIT + Commons Clause — assets/LICENSE_ReflectiveCard.md). بدون كاميرا. -->
-        <div class="reflective-card rc-phone" role="img" aria-label="مثال توضيحي لمحادثة: عميل يسأل عن صنف، وسند يرد بالتوفر والسعر ويرسل عرض سعر"
+        <div class="reflective-card rc-phone" role="img" aria-label="مثال توضيحي لمحادثة: مشترك يوثّق مع سند بيعة ومصروف، ويطلب تقرير الأسبوع فيرسله له سند PDF"
              data-reflective='{"theme":"dark","videoSrc":"assets/reflection-night.mp4","tint":"#ffffff","metalness":1,"roughness":0.3,"blurStrength":6,"grayscale":1,"warp":0.6,"warpScale":1,"shine":1,"bevel":3,"glare":0.5,"enableTilt":true,"tiltStrength":12,"touchTiltStrength":4,"radius":36,"baseLevel":0.6}'>
         <div class="reflective-card__body">
         <canvas class="reflective-card__canvas" aria-hidden="true"></canvas>
@@ -82,14 +82,17 @@
           <span class="rc-island" aria-hidden="true"></span>
           <div class="rc-head">
             <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></span>
-            <div><b>متجرك</b><small><span class="live-dot" aria-hidden="true"></span>متصل الآن</small></div>
+            <div><b>سند</b><small><span class="live-dot" aria-hidden="true"></span>متصل الآن</small></div>
           </div>
           <div class="chat" id="chat" aria-hidden="true">
-            <div class="msg in"><span class="who">عميل</span>السلام عليكم، عندكم عطر العود 100 مل؟</div>
-            <div class="msg out sanad"><span class="who">سند</span>وعليكم السلام، حياك الله. متوفر، وسعره 180 ريال. تبي أرسل لك رابط الطلب؟</div>
-            <div class="msg in"><span class="who">عميل</span>أبي 3 حبات، وأبي عرض سعر للشركة</div>
-            <div class="msg out sanad"><span class="who">سند</span>أبشر، هذا عرض السعر لـ 3 حبات:
-              <div class="doc-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/></svg>عرض سعر · PDF</div>
+            <div class="msg out me">وثّق: صممت شعار لأبو فهد بـ350 كاش</div>
+            <div class="msg in sanad"><span class="who">سند</span>وثّقت قيد 1: بيع 350 كاش</div>
+            <div class="msg out me">دفعت 80 اشتراك كانفا</div>
+            <div class="msg in sanad"><span class="who">سند</span>وثّقت قيد 2: مصروف 80</div>
+            <div class="msg out me">تقرير الأسبوع</div>
+            <div class="msg in sanad"><span class="who">سند</span>
+              <div class="doc-chip doc-file"><span class="doc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z M14 3v5h5"/></svg><i>PDF</i></span><span class="doc-meta"><b><bdi>تقرير-الأسبوع.pdf</bdi></b><small>صفحتين · 84 ك.ب · PDF</small></span></div>
+              تقرير الأسبوع
             </div>
           </div>
           <p class="demo-tag">مثال توضيحي</p>
@@ -193,18 +196,6 @@
       </div>
 
       <p class="cv-caption">استمتع بوقتك بعد إبرام صفقاتك… <em class="grad-text">واترك سند وفريق عمله يقومون بتنفيذها.</em></p>
-      <div class="self-demo glass" aria-label="مثال توضيحي: مشترك باقة «سند» يوثّق بيعة ومصروف ويطلب تقرير الأسبوع">
-        <p class="self-demo-h">ومع باقة «سند»: أنت اللي تكلّمه</p>
-        <div class="self-chat">
-          <p class="m me">وثّق: صممت شعار لأبو فهد بـ350، كاش</p>
-          <p class="m sanad">وثّقت 👍 قيد 1: 📒 بيع 350 ريال كاش، تصميم شعار، من أبو فهد</p>
-          <p class="m me">دفعت 80 اشتراك كانفا</p>
-          <p class="m sanad">وثّقت 👍 قيد 2: 💸 مصروف 80 ريال: اشتراك كانفا</p>
-          <p class="m me">تقرير الأسبوع</p>
-          <p class="m sanad file">📄 تقرير الأسبوع PDF: مبيعاتك ومصروفاتك من قيودك</p>
-        </div>
-        <p class="demo-tag">مثال توضيحي</p>
-      </div>
       <noscript><style>.curtain{display:block;cursor:auto}.curtain .layer-after{clip-path:none}.curtain .handle{display:none}</style></noscript>
     </div>
   </section>
@@ -362,6 +353,7 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/cards.js?v=20261211g" defer></script>
 <script src="assets/reflective-card.js?v=20261202c" defer></script>
 </body>
 </html>
