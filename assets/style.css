@@ -467,3 +467,29 @@ section{padding:76px 0}
 .self-chat .file{font-weight:700}
 .self-demo .demo-tag{text-align:center;color:var(--mute);font-size:12.5px;margin:10px 0 0}
 .foot-provider span[dir="ltr"]{white-space:nowrap}
+/* اللغتين (11-12-2026): نفس التصميم بالحرف، والإنجليزي بس مقلوب LTR بخط Inter (نفس أوزان Cairo) */
+html[lang="en"] body{font-family:"Inter","Cairo",sans-serif}
+.nav{gap:6px}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(168,85,247,.35);background:rgba(255,255,255,.78);color:var(--ink);font-weight:700;font-size:14px;line-height:1.4;white-space:nowrap;box-shadow:0 6px 16px -12px rgba(168,85,247,.6)}
+.lang-switch:hover{text-decoration:none;background:#fff;border-color:rgba(168,85,247,.65)}
+.lang-switch .ico{width:16px;height:16px;color:var(--purple);flex:none}
+.lang-switch[lang="ar"]{font-family:"Cairo",sans-serif}
+.lang-switch[lang="en"]{font-family:"Inter",sans-serif}
+@media (max-width:420px){.lang-switch{padding:7px 10px;font-size:13px}}
+/* الستارة في LTR: «بدون سند» يسار و«مع سند» يمين (مرآة RTL) */
+[dir="ltr"] .layer-after{clip-path:inset(0 0 0 var(--pos))}
+[dir="ltr"] .handle{right:auto;left:var(--pos);margin-right:0;margin-left:-24px}
+[dir="ltr"] .tag-before{right:auto;left:22px}
+[dir="ltr"] .tag-after{left:auto;right:22px}
+@media (max-width:760px){[dir="ltr"] .tag-before{left:14px}[dir="ltr"] .tag-after{right:14px}}
+[dir="ltr"] .cv-scribble{left:auto;right:16px}
+[dir="ltr"] .cv-sticky.s1{left:auto;right:14px}
+[dir="ltr"] .cv-sticky.s2{left:auto;right:64px}
+/* الإنجليزي: Inter في كل مكان كان فيه Cairo صريح، والأرقام والعناوين بنفس الوزن البصري */
+html[lang="en"] .reflective-card__content,html[lang="en"] .price-text b{font-family:"Inter","Cairo",sans-serif}
+html[lang="en"] .hero h1{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.6px}
+html[lang="en"] .price{flex-wrap:wrap}
+html[lang="en"] .price span{white-space:nowrap}
+/* زر اللغة على الجوال: رمز قصير (EN / عربي)، وشعار الإنجليزي ينقسم سطرين، فالرأس ما يطلع برا الشاشة */
+.lang-switch .ls-short{display:none}
+@media (max-width:480px){.lang-switch .ls-long{display:none}.lang-switch .ls-short{display:inline}html[lang="en"] .brand small{white-space:normal;max-width:118px}}

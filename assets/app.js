@@ -127,7 +127,7 @@ async function start() {
       try { m = await F.getDoc(F.doc(db, "merchants", u.uid)); }
       catch (e) { if (!(e && e.code === "permission-denied")) throw e; }   // ما عنده ملف مشترك بعد
       if (!m || !m.exists() || m.data().active !== true) {
-        if (sawAuth && !Q.get("plan")) { location.replace("./"); return; }
+        if (sawAuth && !Q.get("plan")) { location.replace("ar.html"); return; }
         return choose(u, prof);
       }
       await dashboard(u, m.data());
